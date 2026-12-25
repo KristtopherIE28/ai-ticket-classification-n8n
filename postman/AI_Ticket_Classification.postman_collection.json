@@ -1,0 +1,1094 @@
+{
+    "info":  {
+                 "name":  "AI Ticket Classification API",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "item":  [
+                 {
+                     "name":  "T01 - Valid Message",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "x-api-key",
+                                                        "value":  "{{n8n_webhook_key}}"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\r\n  \"message\": \"No puedo acceder a mi cuenta desde esta maÃ±ana y necesito emitir una factura hoy.\"\r\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost"
+                                                          ],
+                                                 "port":  "5678",
+                                                 "path":  [
+                                                              "webhook-test",
+                                                              "ai-ticket-classification"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+                                      {
+                                          "name":  "T01 - Valid Message - 202",
+                                          "originalRequest":  {
+                                                                  "method":  "POST",
+                                                                  "header":  [
+                                                                                 {
+                                                                                     "key":  "Content-Type",
+                                                                                     "value":  "application/json"
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "x-api-key",
+                                                                                     "value":  "{{n8n_webhook_key}}"
+                                                                                 }
+                                                                             ],
+                                                                  "body":  {
+                                                                               "mode":  "raw",
+                                                                               "raw":  "{\r\n  \"message\": \"No puedo acceder a mi cuenta desde esta maÃ±ana y necesito emitir una factura hoy.\"\r\n}",
+                                                                               "options":  {
+                                                                                               "raw":  {
+                                                                                                           "language":  "json"
+                                                                                                       }
+                                                                                           }
+                                                                           },
+                                                                  "url":  {
+                                                                              "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                                              "protocol":  "http",
+                                                                              "host":  [
+                                                                                           "localhost"
+                                                                                       ],
+                                                                              "port":  "5678",
+                                                                              "path":  [
+                                                                                           "webhook-test",
+                                                                                           "ai-ticket-classification"
+                                                                                       ]
+                                                                          }
+                                                              },
+                                          "status":  "Accepted",
+                                          "code":  202,
+                                          "_postman_previewlanguage":  "json",
+                                          "header":  [
+                                                         {
+                                                             "key":  "Content-Security-Policy",
+                                                             "value":  "sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Type",
+                                                             "value":  "application/json; charset=utf-8"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Length",
+                                                             "value":  "190"
+                                                         },
+                                                         {
+                                                             "key":  "ETag",
+                                                             "value":  "W/\"be-O3qBkByBVOlUAnnQAMcwRVbTBTA\""
+                                                         },
+                                                         {
+                                                             "key":  "Vary",
+                                                             "value":  "Accept-Encoding"
+                                                         },
+                                                         {
+                                                             "key":  "Date",
+                                                             "value":  "Tue, 22 Dec 2026 18:09:49 GMT"
+                                                         },
+                                                         {
+                                                             "key":  "Connection",
+                                                             "value":  "keep-alive"
+                                                         },
+                                                         {
+                                                             "key":  "Keep-Alive",
+                                                             "value":  "timeout=5"
+                                                         }
+                                                     ],
+                                          "cookie":  [
+
+                                                     ],
+                                          "body":  "{\n  \"success\": true,\n  \"request_id\": \"72\",\n  \"received_at\": \"2026-12-22T18:09:49.590Z\",\n  \"message\": \"No puedo acceder a mi cuenta desde esta maÃ±ana y necesito emitir una factura hoy.\",\n  \"status\": \"accepted\"\n}"
+                                      },
+                                      {
+                                          "name":  "E2E01_valid_classification",
+                                          "originalRequest":  {
+                                                                  "method":  "POST",
+                                                                  "header":  [
+                                                                                 {
+                                                                                     "key":  "Content-Type",
+                                                                                     "value":  "application/json"
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "x-api-key",
+                                                                                     "value":  "{{n8n_webhook_key}}"
+                                                                                 }
+                                                                             ],
+                                                                  "body":  {
+                                                                               "mode":  "raw",
+                                                                               "raw":  "{\r\n  \"message\": \"No puedo acceder a mi cuenta desde esta maÃ±ana y necesito emitir una factura hoy.\"\r\n}",
+                                                                               "options":  {
+                                                                                               "raw":  {
+                                                                                                           "language":  "json"
+                                                                                                       }
+                                                                                           }
+                                                                           },
+                                                                  "url":  {
+                                                                              "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                                              "protocol":  "http",
+                                                                              "host":  [
+                                                                                           "localhost"
+                                                                                       ],
+                                                                              "port":  "5678",
+                                                                              "path":  [
+                                                                                           "webhook-test",
+                                                                                           "ai-ticket-classification"
+                                                                                       ]
+                                                                          }
+                                                              },
+                                          "status":  "OK",
+                                          "code":  200,
+                                          "_postman_previewlanguage":  "json",
+                                          "header":  [
+                                                         {
+                                                             "key":  "Content-Security-Policy",
+                                                             "value":  "sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Type",
+                                                             "value":  "application/json; charset=utf-8"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Length",
+                                                             "value":  "356"
+                                                         },
+                                                         {
+                                                             "key":  "ETag",
+                                                             "value":  "W/\"164-RqGrGXgH3Y6aNN12pSlV53fAylc\""
+                                                         },
+                                                         {
+                                                             "key":  "Vary",
+                                                             "value":  "Accept-Encoding"
+                                                         },
+                                                         {
+                                                             "key":  "Date",
+                                                             "value":  "Wed, 23 Dec 2026 19:32:46 GMT"
+                                                         },
+                                                         {
+                                                             "key":  "Connection",
+                                                             "value":  "keep-alive"
+                                                         },
+                                                         {
+                                                             "key":  "Keep-Alive",
+                                                             "value":  "timeout=5"
+                                                         }
+                                                     ],
+                                          "cookie":  [
+
+                                                     ],
+                                          "body":  "{\n  \"success\": true,\n  \"request_id\": \"94\",\n  \"category\": \"soporte_tecnico\",\n  \"priority\": \"alta\",\n  \"justification\": \"El cliente reporta un problema de acceso a su cuenta y menciona la urgencia de emitir una factura, lo que indica una interrupciÃ³n funcional que requiere atenciÃ³n inmediata.\",\n  \"confidence\": 0.9,\n  \"review_required\": false,\n  \"review_reason\": \"\",\n  \"status\": \"classified\"\n}"
+                                      },
+                                      {
+                                          "name":  "E2E02_human_review_required",
+                                          "originalRequest":  {
+                                                                  "method":  "POST",
+                                                                  "header":  [
+                                                                                 {
+                                                                                     "key":  "Content-Type",
+                                                                                     "value":  "application/json"
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "x-api-key",
+                                                                                     "value":  "{{n8n_webhook_key}}"
+                                                                                 }
+                                                                             ],
+                                                                  "body":  {
+                                                                               "mode":  "raw",
+                                                                               "raw":  "{\r\n  \"message\": \"Factura\"\r\n}",
+                                                                               "options":  {
+                                                                                               "raw":  {
+                                                                                                           "language":  "json"
+                                                                                                       }
+                                                                                           }
+                                                                           },
+                                                                  "url":  {
+                                                                              "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                                              "protocol":  "http",
+                                                                              "host":  [
+                                                                                           "localhost"
+                                                                                       ],
+                                                                              "port":  "5678",
+                                                                              "path":  [
+                                                                                           "webhook-test",
+                                                                                           "ai-ticket-classification"
+                                                                                       ]
+                                                                          }
+                                                              },
+                                          "status":  "OK",
+                                          "code":  200,
+                                          "_postman_previewlanguage":  "json",
+                                          "header":  [
+                                                         {
+                                                             "key":  "Content-Security-Policy",
+                                                             "value":  "sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Type",
+                                                             "value":  "application/json; charset=utf-8"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Length",
+                                                             "value":  "443"
+                                                         },
+                                                         {
+                                                             "key":  "ETag",
+                                                             "value":  "W/\"1bb-ihwB+xRmDlz0/xXYOBLXBk9sybU\""
+                                                         },
+                                                         {
+                                                             "key":  "Vary",
+                                                             "value":  "Accept-Encoding"
+                                                         },
+                                                         {
+                                                             "key":  "Date",
+                                                             "value":  "Wed, 23 Dec 2026 20:07:37 GMT"
+                                                         },
+                                                         {
+                                                             "key":  "Connection",
+                                                             "value":  "keep-alive"
+                                                         },
+                                                         {
+                                                             "key":  "Keep-Alive",
+                                                             "value":  "timeout=5"
+                                                         }
+                                                     ],
+                                          "cookie":  [
+
+                                                     ],
+                                          "body":  "{\n  \"success\": true,\n  \"request_id\": \"95\",\n  \"category\": \"sin_clasificar\",\n  \"priority\": \"no_determinada\",\n  \"justification\": \"El mensaje \\\"Factura\\\" es insuficiente para determinar una categorÃ­a especÃ­fica.\",\n  \"confidence\": 0.3,\n  \"review_required\": true,\n  \"review_reason\": \"Confianza del modelo inferior al umbral de 0.70. La solicitud no pudo clasificarse. No fue posible determinar la prioridad. El mensaje contiene menos de 10 caracteres.\",\n  \"status\": \"pending_review\"\n}"
+                                      },
+                                      {
+                                          "name":  "E2E03_groq_provider_error",
+                                          "originalRequest":  {
+                                                                  "method":  "POST",
+                                                                  "header":  [
+                                                                                 {
+                                                                                     "key":  "Content-Type",
+                                                                                     "value":  "application/json"
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "x-api-key",
+                                                                                     "value":  "{{n8n_webhook_key}}"
+                                                                                 }
+                                                                             ],
+                                                                  "body":  {
+                                                                               "mode":  "raw",
+                                                                               "raw":  "{\r\n  \"message\": \"No puedo acceder a mi cuenta desde esta maÃ±ana y necesito emitir una factura hoy.\"\r\n}",
+                                                                               "options":  {
+                                                                                               "raw":  {
+                                                                                                           "language":  "json"
+                                                                                                       }
+                                                                                           }
+                                                                           },
+                                                                  "url":  {
+                                                                              "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                                              "protocol":  "http",
+                                                                              "host":  [
+                                                                                           "localhost"
+                                                                                       ],
+                                                                              "port":  "5678",
+                                                                              "path":  [
+                                                                                           "webhook-test",
+                                                                                           "ai-ticket-classification"
+                                                                                       ]
+                                                                          }
+                                                              },
+                                          "status":  "OK",
+                                          "code":  200,
+                                          "_postman_previewlanguage":  "json",
+                                          "header":  [
+                                                         {
+                                                             "key":  "Content-Security-Policy",
+                                                             "value":  "sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Type",
+                                                             "value":  "application/json; charset=utf-8"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Length",
+                                                             "value":  "389"
+                                                         },
+                                                         {
+                                                             "key":  "ETag",
+                                                             "value":  "W/\"185-MF4+XiUKN/sW7VtxU4rOoNQO93o\""
+                                                         },
+                                                         {
+                                                             "key":  "Vary",
+                                                             "value":  "Accept-Encoding"
+                                                         },
+                                                         {
+                                                             "key":  "Date",
+                                                             "value":  "Wed, 23 Dec 2026 20:41:58 GMT"
+                                                         },
+                                                         {
+                                                             "key":  "Connection",
+                                                             "value":  "keep-alive"
+                                                         },
+                                                         {
+                                                             "key":  "Keep-Alive",
+                                                             "value":  "timeout=5"
+                                                         }
+                                                     ],
+                                          "cookie":  [
+
+                                                     ],
+                                          "body":  "{\n  \"success\": true,\n  \"request_id\": \"96\",\n  \"category\": \"sin_clasificar\",\n  \"priority\": \"no_determinada\",\n  \"justification\": \"No fue posible obtener una clasificaciÃ³n del modelo debido a un error de comunicaciÃ³n.\",\n  \"confidence\": null,\n  \"review_required\": true,\n  \"review_reason\": \"Respuesta del modelo invÃ¡lida. La solicitud no pudo clasificarse. No fue posible determinar la prioridad.\",\n  \"status\": \"pending_review\"\n}"
+                                      },
+                                      {
+                                          "name":  "E2E04_provider_recovery",
+                                          "originalRequest":  {
+                                                                  "method":  "POST",
+                                                                  "header":  [
+                                                                                 {
+                                                                                     "key":  "Content-Type",
+                                                                                     "value":  "application/json"
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "x-api-key",
+                                                                                     "value":  "{{n8n_webhook_key}}"
+                                                                                 }
+                                                                             ],
+                                                                  "body":  {
+                                                                               "mode":  "raw",
+                                                                               "raw":  "{\r\n  \"message\": \"No puedo acceder a mi cuenta desde esta maÃ±ana y necesito emitir una factura hoy.\"\r\n}",
+                                                                               "options":  {
+                                                                                               "raw":  {
+                                                                                                           "language":  "json"
+                                                                                                       }
+                                                                                           }
+                                                                           },
+                                                                  "url":  {
+                                                                              "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                                              "protocol":  "http",
+                                                                              "host":  [
+                                                                                           "localhost"
+                                                                                       ],
+                                                                              "port":  "5678",
+                                                                              "path":  [
+                                                                                           "webhook-test",
+                                                                                           "ai-ticket-classification"
+                                                                                       ]
+                                                                          }
+                                                              },
+                                          "status":  "OK",
+                                          "code":  200,
+                                          "_postman_previewlanguage":  "json",
+                                          "header":  [
+                                                         {
+                                                             "key":  "Content-Security-Policy",
+                                                             "value":  "sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Type",
+                                                             "value":  "application/json; charset=utf-8"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Length",
+                                                             "value":  "339"
+                                                         },
+                                                         {
+                                                             "key":  "ETag",
+                                                             "value":  "W/\"153-NP50Tszr2aPxbh0B8HFzws1GIkw\""
+                                                         },
+                                                         {
+                                                             "key":  "Vary",
+                                                             "value":  "Accept-Encoding"
+                                                         },
+                                                         {
+                                                             "key":  "Date",
+                                                             "value":  "Wed, 23 Dec 2026 23:20:23 GMT"
+                                                         },
+                                                         {
+                                                             "key":  "Connection",
+                                                             "value":  "keep-alive"
+                                                         },
+                                                         {
+                                                             "key":  "Keep-Alive",
+                                                             "value":  "timeout=5"
+                                                         }
+                                                     ],
+                                          "cookie":  [
+
+                                                     ],
+                                          "body":  "{\n  \"success\": true,\n  \"request_id\": \"97\",\n  \"category\": \"soporte_tecnico\",\n  \"priority\": \"alta\",\n  \"justification\": \"El cliente indica que no puede acceder a su cuenta y necesita emitir una factura hoy, lo que sugiere un bloqueo de una funciÃ³n esencial y una urgencia alta.\",\n  \"confidence\": 0.9,\n  \"review_required\": false,\n  \"review_reason\": \"\",\n  \"status\": \"classified\"\n}"
+                                      },
+                                      {
+                                          "name":  "E2E05_invalid_input",
+                                          "originalRequest":  {
+                                                                  "method":  "POST",
+                                                                  "header":  [
+                                                                                 {
+                                                                                     "key":  "Content-Type",
+                                                                                     "value":  "application/json"
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "x-api-key",
+                                                                                     "value":  "{{n8n_webhook_key}}"
+                                                                                 }
+                                                                             ],
+                                                                  "body":  {
+                                                                               "mode":  "raw",
+                                                                               "raw":  "{\r\n  \"message\": \"\"\r\n}",
+                                                                               "options":  {
+                                                                                               "raw":  {
+                                                                                                           "language":  "json"
+                                                                                                       }
+                                                                                           }
+                                                                           },
+                                                                  "url":  {
+                                                                              "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                                              "protocol":  "http",
+                                                                              "host":  [
+                                                                                           "localhost"
+                                                                                       ],
+                                                                              "port":  "5678",
+                                                                              "path":  [
+                                                                                           "webhook-test",
+                                                                                           "ai-ticket-classification"
+                                                                                       ]
+                                                                          }
+                                                              },
+                                          "status":  "Bad Request",
+                                          "code":  400,
+                                          "_postman_previewlanguage":  "json",
+                                          "header":  [
+                                                         {
+                                                             "key":  "Content-Security-Policy",
+                                                             "value":  "sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Type",
+                                                             "value":  "application/json; charset=utf-8"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Length",
+                                                             "value":  "85"
+                                                         },
+                                                         {
+                                                             "key":  "ETag",
+                                                             "value":  "W/\"55-aBOhPdo1fNsYc1o/0n+k/207wGQ\""
+                                                         },
+                                                         {
+                                                             "key":  "Vary",
+                                                             "value":  "Accept-Encoding"
+                                                         },
+                                                         {
+                                                             "key":  "Date",
+                                                             "value":  "Wed, 23 Dec 2026 23:39:21 GMT"
+                                                         },
+                                                         {
+                                                             "key":  "Connection",
+                                                             "value":  "keep-alive"
+                                                         },
+                                                         {
+                                                             "key":  "Keep-Alive",
+                                                             "value":  "timeout=5"
+                                                         }
+                                                     ],
+                                          "cookie":  [
+
+                                                     ],
+                                          "body":  "{\n  \"success\": false,\n  \"error\": \"El campo message no puede estar vacÃ­o.\",\n  \"request_id\": \"98\"\n}"
+                                      }
+                                  ]
+                 },
+                 {
+                     "name":  "T02 - Empty Message",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "x-api-key",
+                                                        "value":  "{{n8n_webhook_key}}"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\r\n  \"message\": \"   \"\r\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost"
+                                                          ],
+                                                 "port":  "5678",
+                                                 "path":  [
+                                                              "webhook-test",
+                                                              "ai-ticket-classification"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+                                      {
+                                          "name":  "T02 - Empty Message",
+                                          "originalRequest":  {
+                                                                  "method":  "POST",
+                                                                  "header":  [
+                                                                                 {
+                                                                                     "key":  "Content-Type",
+                                                                                     "value":  "application/json"
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "x-api-key",
+                                                                                     "value":  "{{n8n_webhook_key}}"
+                                                                                 }
+                                                                             ],
+                                                                  "body":  {
+                                                                               "mode":  "raw",
+                                                                               "raw":  "{\r\n  \"message\": \"   \"\r\n}",
+                                                                               "options":  {
+                                                                                               "raw":  {
+                                                                                                           "language":  "json"
+                                                                                                       }
+                                                                                           }
+                                                                           },
+                                                                  "url":  {
+                                                                              "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                                              "protocol":  "http",
+                                                                              "host":  [
+                                                                                           "localhost"
+                                                                                       ],
+                                                                              "port":  "5678",
+                                                                              "path":  [
+                                                                                           "webhook-test",
+                                                                                           "ai-ticket-classification"
+                                                                                       ]
+                                                                          }
+                                                              },
+                                          "status":  "Bad Request",
+                                          "code":  400,
+                                          "_postman_previewlanguage":  "json",
+                                          "header":  [
+                                                         {
+                                                             "key":  "Content-Security-Policy",
+                                                             "value":  "sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Type",
+                                                             "value":  "application/json; charset=utf-8"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Length",
+                                                             "value":  "85"
+                                                         },
+                                                         {
+                                                             "key":  "ETag",
+                                                             "value":  "W/\"55-+n0RNoPwAXlC1SEBM04cvtWmLeM\""
+                                                         },
+                                                         {
+                                                             "key":  "Vary",
+                                                             "value":  "Accept-Encoding"
+                                                         },
+                                                         {
+                                                             "key":  "Date",
+                                                             "value":  "Tue, 22 Dec 2026 19:53:22 GMT"
+                                                         },
+                                                         {
+                                                             "key":  "Connection",
+                                                             "value":  "keep-alive"
+                                                         },
+                                                         {
+                                                             "key":  "Keep-Alive",
+                                                             "value":  "timeout=5"
+                                                         }
+                                                     ],
+                                          "cookie":  [
+
+                                                     ],
+                                          "body":  "{\n  \"success\": false,\n  \"error\": \"El campo message no puede estar vacÃ­o.\",\n  \"request_id\": \"73\"\n}"
+                                      }
+                                  ]
+                 },
+                 {
+                     "name":  "T03 - Message without ownership",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "x-api-key",
+                                                        "value":  "{{n8n_webhook_key}}"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\r\n  \"text\": \"Necesito ayuda\"\r\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost"
+                                                          ],
+                                                 "port":  "5678",
+                                                 "path":  [
+                                                              "webhook-test",
+                                                              "ai-ticket-classification"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+                                      {
+                                          "name":  "T03 - Message without ownership",
+                                          "originalRequest":  {
+                                                                  "method":  "POST",
+                                                                  "header":  [
+                                                                                 {
+                                                                                     "key":  "Content-Type",
+                                                                                     "value":  "application/json"
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "x-api-key",
+                                                                                     "value":  "{{n8n_webhook_key}}"
+                                                                                 }
+                                                                             ],
+                                                                  "body":  {
+                                                                               "mode":  "raw",
+                                                                               "raw":  "{\r\n  \"text\": \"Necesito ayuda\"\r\n}",
+                                                                               "options":  {
+                                                                                               "raw":  {
+                                                                                                           "language":  "json"
+                                                                                                       }
+                                                                                           }
+                                                                           },
+                                                                  "url":  {
+                                                                              "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                                              "protocol":  "http",
+                                                                              "host":  [
+                                                                                           "localhost"
+                                                                                       ],
+                                                                              "port":  "5678",
+                                                                              "path":  [
+                                                                                           "webhook-test",
+                                                                                           "ai-ticket-classification"
+                                                                                       ]
+                                                                          }
+                                                              },
+                                          "status":  "Bad Request",
+                                          "code":  400,
+                                          "_postman_previewlanguage":  "json",
+                                          "header":  [
+                                                         {
+                                                             "key":  "Content-Security-Policy",
+                                                             "value":  "sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Type",
+                                                             "value":  "application/json; charset=utf-8"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Length",
+                                                             "value":  "95"
+                                                         },
+                                                         {
+                                                             "key":  "ETag",
+                                                             "value":  "W/\"5f-QpdhhA2KjdTp4n6S5mkt7FxN+y4\""
+                                                         },
+                                                         {
+                                                             "key":  "Vary",
+                                                             "value":  "Accept-Encoding"
+                                                         },
+                                                         {
+                                                             "key":  "Date",
+                                                             "value":  "Tue, 22 Dec 2026 20:45:21 GMT"
+                                                         },
+                                                         {
+                                                             "key":  "Connection",
+                                                             "value":  "keep-alive"
+                                                         },
+                                                         {
+                                                             "key":  "Keep-Alive",
+                                                             "value":  "timeout=5"
+                                                         }
+                                                     ],
+                                          "cookie":  [
+
+                                                     ],
+                                          "body":  "{\n  \"success\": false,\n  \"error\": \"El campo message es obligatorio y debe ser texto.\",\n  \"request_id\": \"74\"\n}"
+                                      }
+                                  ]
+                 },
+                 {
+                     "name":  "T04 - Numeric Message",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "x-api-key",
+                                                        "value":  "{{n8n_webhook_key}}"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\r\n  \"message\": 12345\r\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost"
+                                                          ],
+                                                 "port":  "5678",
+                                                 "path":  [
+                                                              "webhook-test",
+                                                              "ai-ticket-classification"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+                                      {
+                                          "name":  "T04 - Numeric Message",
+                                          "originalRequest":  {
+                                                                  "method":  "POST",
+                                                                  "header":  [
+                                                                                 {
+                                                                                     "key":  "Content-Type",
+                                                                                     "value":  "application/json"
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "x-api-key",
+                                                                                     "value":  "{{n8n_webhook_key}}"
+                                                                                 }
+                                                                             ],
+                                                                  "body":  {
+                                                                               "mode":  "raw",
+                                                                               "raw":  "{\r\n  \"message\": 12345\r\n}",
+                                                                               "options":  {
+                                                                                               "raw":  {
+                                                                                                           "language":  "json"
+                                                                                                       }
+                                                                                           }
+                                                                           },
+                                                                  "url":  {
+                                                                              "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                                              "protocol":  "http",
+                                                                              "host":  [
+                                                                                           "localhost"
+                                                                                       ],
+                                                                              "port":  "5678",
+                                                                              "path":  [
+                                                                                           "webhook-test",
+                                                                                           "ai-ticket-classification"
+                                                                                       ]
+                                                                          }
+                                                              },
+                                          "status":  "Bad Request",
+                                          "code":  400,
+                                          "_postman_previewlanguage":  "json",
+                                          "header":  [
+                                                         {
+                                                             "key":  "Content-Security-Policy",
+                                                             "value":  "sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Type",
+                                                             "value":  "application/json; charset=utf-8"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Length",
+                                                             "value":  "95"
+                                                         },
+                                                         {
+                                                             "key":  "ETag",
+                                                             "value":  "W/\"5f-I+1JqJY6/Kw7EI0H0G9TZEpOcig\""
+                                                         },
+                                                         {
+                                                             "key":  "Vary",
+                                                             "value":  "Accept-Encoding"
+                                                         },
+                                                         {
+                                                             "key":  "Date",
+                                                             "value":  "Tue, 22 Dec 2026 21:05:42 GMT"
+                                                         },
+                                                         {
+                                                             "key":  "Connection",
+                                                             "value":  "keep-alive"
+                                                         },
+                                                         {
+                                                             "key":  "Keep-Alive",
+                                                             "value":  "timeout=5"
+                                                         }
+                                                     ],
+                                          "cookie":  [
+
+                                                     ],
+                                          "body":  "{\n  \"success\": false,\n  \"error\": \"El campo message es obligatorio y debe ser texto.\",\n  \"request_id\": \"75\"\n}"
+                                      }
+                                  ]
+                 },
+                 {
+                     "name":  "T05 - Message Out of Range",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "x-api-key",
+                                                        "value":  "{{n8n_webhook_key}}"
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\r\n    \"message\": \"Inicio de carga de prueba de volumen de datos para validacion de flujos de trabajo automatizados en n8n mediante peticiones HTTP POST desde Postman. El proposito de este bloque de texto continuo es superar el umbral de los diez mil caracteres para evaluar el comportamiento de los nodos receptores, la gestion de memoria en la instancia de ejecucion, el limite de tamano de carga util del servidor web o proxy inverso y la capacidad de procesamiento de cadenas de texto extensas sin truncamiento ni perdida de integridad. En escenarios reales de integracion de sistemas empresariales, los webhooks suelen recibir transcripciones completas de llamadas de atencion al cliente, registros detallados de auditoria de servidores, descripciones extensas de productos para comercio electronico, articulos completos de blogs corporativos o respuestas generadas por modelos de lenguaje de gran tamano. Durante esta prueba se verifica que el nodo Webhook de n8n capture la totalidad del cuerpo de la solicitud y lo transfiera correctamente a los nodos posteriores, como nodos de transformacion de datos, filtros condicionales, bases de datos relacionales o servicios de almacenamiento en la nube. Ademas, este volumen permite comprobar si existen restricciones de tiempo de espera o limites de tamano maximo configurados en variables de entorno como N8N_PAYLOAD_SIZE_MAX. Este texto esta disenado especificamente sin saltos de linea, tabulaciones ni caracteres especiales de escape para evitar errores de sintaxis al pegarlo directamente dentro de un valor de propiedad en un objeto JSON estandar. Continuando con la generacion de contenido de relleno estructurado para alcanzar la longitud requerida, analizamos los aspectos clave de la arquitectura basada en eventos. La comunicacion asincrona entre microservicios depende en gran medida de la fiabilidad de los puntos de enlace que reciben notificaciones en tiempo real. Cuando una aplicacion externa dispara un evento, envia una carga util que contiene toda la informacion contextual necesaria para que el sistema receptor tome decisiones automatizadas. Si el receptor no esta preparado para manejar cargas pesadas, pueden producirse cuellos de botella, rechazos con codigos de estado HTTP 413 Payload Too Large o interrupciones inesperadas en el flujo de ejecucion. Por ello, realizar pruebas de estres con textos largos desde herramientas como Postman es una practica fundamental antes de pasar cualquier automatizacion a un entorno de produccion. Tambien es recomendable observar el tiempo de respuesta del servidor y el consumo de recursos durante el procesamiento de esta peticion. Otro factor relevante es la codificacion de caracteres, asegurandose de que el encabezado Content-Type este configurado adecuadamente, generalmente como application/json con codificacion UTF-8, para garantizar que todos los caracteres se interpreten de manera uniforme. En flujos complejos que involucran inteligencia artificial, como la division de textos largos en fragmentos mas pequenos o chunking para bases de datos vectoriales, contar con una cadena de diez mil caracteres permite probar la logica de segmentacion y verificar que los solapamientos entre fragmentos funcionen segun lo esperado. De igual manera, si el flujo guarda esta informacion en una hoja de calculo o en una base de datos SQL, esta prueba confirmara que el tipo de dato de la columna destino admite cadenas largas, como TEXT o LONGTEXT, en lugar de un VARCHAR limitado que podria cortar el mensaje a los doscientos cincuenta y cinco caracteres. La observabilidad en los flujos de trabajo permite rastrear cada paso de la ejecucion, inspeccionar los datos de entrada y salida de cada nodo y detectar anomalias de rendimiento de forma temprana. Al revisar el historial de ejecuciones en la interfaz de n8n tras enviar esta peticion desde Postman, podras confirmar visualmente que tanto el inicio como el final de este bloque de texto aparecen intactos en el panel de salida del nodo disparador. Si utilizas autenticacion mediante encabezados personalizados o tokens secretos generados previamente, esta prueba tambien valida que la capa de seguridad procese la solicitud completa sin degradar el rendimiento ni bloquear el trafico legitimo por su tamano. Mantener buenas practicas de validacion y pruebas exhaustivas garantiza que las integraciones operen de forma estable, escalable y predecible bajo diferentes condiciones de carga. [Bloque 02] Inicio de carga de prueba de volumen de datos para validacion de flujos de trabajo automatizados en n8n mediante peticiones HTTP POST desde Postman. El proposito de este bloque de texto continuo es superar el umbral de los diez mil caracteres para evaluar el comportamiento de los nodos receptores, la gestion de memoria en la instancia de ejecucion, el limite de tamano de carga util del servidor web o proxy inverso y la capacidad de procesamiento de cadenas de texto extensas sin truncamiento ni perdida de integridad. En escenarios reales de integracion de sistemas empresariales, los webhooks suelen recibir transcripciones completas de llamadas de atencion al cliente, registros detallados de auditoria de servidores, descripciones extensas de productos para comercio electronico, articulos completos de blogs corporativos o respuestas generadas por modelos de lenguaje de gran tamano. Durante esta prueba se verifica que el nodo Webhook de n8n capture la totalidad del cuerpo de la solicitud y lo transfiera correctamente a los nodos posteriores, como nodos de transformacion de datos, filtros condicionales, bases de datos relacionales o servicios de almacenamiento en la nube. Ademas, este volumen permite comprobar si existen restricciones de tiempo de espera o limites de tamano maximo configurados en variables de entorno como N8N_PAYLOAD_SIZE_MAX. Este texto esta disenado especificamente sin saltos de linea, tabulaciones ni caracteres especiales de escape para evitar errores de sintaxis al pegarlo directamente dentro de un valor de propiedad en un objeto JSON estandar. Continuando con la generacion de contenido de relleno estructurado para alcanzar la longitud requerida, analizamos los aspectos clave de la arquitectura basada en eventos. La comunicacion asincrona entre microservicios depende en gran medida de la fiabilidad de los puntos de enlace que reciben notificaciones en tiempo real. Cuando una aplicacion externa dispara un evento, envia una carga util que contiene toda la informacion contextual necesaria para que el sistema receptor tome decisiones automatizadas. Si el receptor no esta preparado para manejar cargas pesadas, pueden producirse cuellos de botella, rechazos con codigos de estado HTTP 413 Payload Too Large o interrupciones inesperadas en el flujo de ejecucion. Por ello, realizar pruebas de estres con textos largos desde herramientas como Postman es una practica fundamental antes de pasar cualquier automatizacion a un entorno de produccion. Tambien es recomendable observar el tiempo de respuesta del servidor y el consumo de recursos durante el procesamiento de esta peticion. Otro factor relevante es la codificacion de caracteres, asegurandose de que el encabezado Content-Type este configurado adecuadamente, generalmente como application/json con codificacion UTF-8, para garantizar que todos los caracteres se interpreten de manera uniforme. En flujos complejos que involucran inteligencia artificial, como la division de textos largos en fragmentos mas pequenos o chunking para bases de datos vectoriales, contar con una cadena de diez mil caracteres permite probar la logica de segmentacion y verificar que los solapamientos entre fragmentos funcionen segun lo esperado. De igual manera, si el flujo guarda esta informacion en una hoja de calculo o en una base de datos SQL, esta prueba confirmara que el tipo de dato de la columna destino admite cadenas largas, como TEXT o LONGTEXT, en lugar de un VARCHAR limitado que podria cortar el mensaje a los doscientos cincuenta y cinco caracteres. La observabilidad en los flujos de trabajo permite rastrear cada paso de la ejecucion, inspeccionar los datos de entrada y salida de cada nodo y detectar anomalias de rendimiento de forma temprana. Al revisar el historial de ejecuciones en la interfaz de n8n tras enviar esta peticion desde Postman, podras confirmar visualmente que tanto el inicio como el final de este bloque de texto aparecen intactos en el panel de salida del nodo disparador. Si utilizas autenticacion mediante encabezados personalizados o tokens secretos generados previamente, esta prueba tambien valida que la capa de seguridad procese la solicitud completa sin degradar el rendimiento ni bloquear el trafico legitimo por su tamano. Mantener buenas practicas de validacion y pruebas exhaustivas garantiza que las integraciones operen de forma estable, escalable y predecible bajo diferentes condiciones de carga. [Bloque 03] Inicio de carga de prueba de volumen de datos para validacion de flujos de trabajo automatizados en n8n mediante peticiones HTTP POST desde Postman. El proposito de este bloque de texto continuo es superar el umbral de los diez mil caracteres para evaluar el comportamiento de los nodos receptores, la gestion de memoria en la instancia de ejecucion, el limite de tamano de carga util del servidor web o proxy inverso y la capacidad de procesamiento de cadenas de texto extensas sin truncamiento ni perdida de integridad. En escenarios reales de integracion de sistemas empresariales, los webhooks suelen recibir transcripciones completas de llamadas de atencion al cliente, registros detallados de auditoria de servidores, descripciones extensas de productos para comercio electronico, articulos completos de blogs corporativos o respuestas generadas por modelos de lenguaje de gran tamano. Durante esta prueba se verifica que el nodo Webhook de n8n capture la totalidad del cuerpo de la soFin de la carga de prueba de volumen de datos verificada exactamente a diez mil caracteres.\"\r\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost"
+                                                          ],
+                                                 "port":  "5678",
+                                                 "path":  [
+                                                              "webhook-test",
+                                                              "ai-ticket-classification"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+                                      {
+                                          "name":  "T05 - Message Out of Range",
+                                          "originalRequest":  {
+                                                                  "method":  "POST",
+                                                                  "header":  [
+                                                                                 {
+                                                                                     "key":  "Content-Type",
+                                                                                     "value":  "application/json"
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "x-api-key",
+                                                                                     "value":  "{{n8n_webhook_key}}"
+                                                                                 }
+                                                                             ],
+                                                                  "body":  {
+                                                                               "mode":  "raw",
+                                                                               "raw":  "{\r\n    \"message\": \"Inicio de carga de prueba de volumen de datos para validacion de flujos de trabajo automatizados en n8n mediante peticiones HTTP POST desde Postman. El proposito de este bloque de texto continuo es superar el umbral de los diez mil caracteres para evaluar el comportamiento de los nodos receptores, la gestion de memoria en la instancia de ejecucion, el limite de tamano de carga util del servidor web o proxy inverso y la capacidad de procesamiento de cadenas de texto extensas sin truncamiento ni perdida de integridad. En escenarios reales de integracion de sistemas empresariales, los webhooks suelen recibir transcripciones completas de llamadas de atencion al cliente, registros detallados de auditoria de servidores, descripciones extensas de productos para comercio electronico, articulos completos de blogs corporativos o respuestas generadas por modelos de lenguaje de gran tamano. Durante esta prueba se verifica que el nodo Webhook de n8n capture la totalidad del cuerpo de la solicitud y lo transfiera correctamente a los nodos posteriores, como nodos de transformacion de datos, filtros condicionales, bases de datos relacionales o servicios de almacenamiento en la nube. Ademas, este volumen permite comprobar si existen restricciones de tiempo de espera o limites de tamano maximo configurados en variables de entorno como N8N_PAYLOAD_SIZE_MAX. Este texto esta disenado especificamente sin saltos de linea, tabulaciones ni caracteres especiales de escape para evitar errores de sintaxis al pegarlo directamente dentro de un valor de propiedad en un objeto JSON estandar. Continuando con la generacion de contenido de relleno estructurado para alcanzar la longitud requerida, analizamos los aspectos clave de la arquitectura basada en eventos. La comunicacion asincrona entre microservicios depende en gran medida de la fiabilidad de los puntos de enlace que reciben notificaciones en tiempo real. Cuando una aplicacion externa dispara un evento, envia una carga util que contiene toda la informacion contextual necesaria para que el sistema receptor tome decisiones automatizadas. Si el receptor no esta preparado para manejar cargas pesadas, pueden producirse cuellos de botella, rechazos con codigos de estado HTTP 413 Payload Too Large o interrupciones inesperadas en el flujo de ejecucion. Por ello, realizar pruebas de estres con textos largos desde herramientas como Postman es una practica fundamental antes de pasar cualquier automatizacion a un entorno de produccion. Tambien es recomendable observar el tiempo de respuesta del servidor y el consumo de recursos durante el procesamiento de esta peticion. Otro factor relevante es la codificacion de caracteres, asegurandose de que el encabezado Content-Type este configurado adecuadamente, generalmente como application/json con codificacion UTF-8, para garantizar que todos los caracteres se interpreten de manera uniforme. En flujos complejos que involucran inteligencia artificial, como la division de textos largos en fragmentos mas pequenos o chunking para bases de datos vectoriales, contar con una cadena de diez mil caracteres permite probar la logica de segmentacion y verificar que los solapamientos entre fragmentos funcionen segun lo esperado. De igual manera, si el flujo guarda esta informacion en una hoja de calculo o en una base de datos SQL, esta prueba confirmara que el tipo de dato de la columna destino admite cadenas largas, como TEXT o LONGTEXT, en lugar de un VARCHAR limitado que podria cortar el mensaje a los doscientos cincuenta y cinco caracteres. La observabilidad en los flujos de trabajo permite rastrear cada paso de la ejecucion, inspeccionar los datos de entrada y salida de cada nodo y detectar anomalias de rendimiento de forma temprana. Al revisar el historial de ejecuciones en la interfaz de n8n tras enviar esta peticion desde Postman, podras confirmar visualmente que tanto el inicio como el final de este bloque de texto aparecen intactos en el panel de salida del nodo disparador. Si utilizas autenticacion mediante encabezados personalizados o tokens secretos generados previamente, esta prueba tambien valida que la capa de seguridad procese la solicitud completa sin degradar el rendimiento ni bloquear el trafico legitimo por su tamano. Mantener buenas practicas de validacion y pruebas exhaustivas garantiza que las integraciones operen de forma estable, escalable y predecible bajo diferentes condiciones de carga. [Bloque 02] Inicio de carga de prueba de volumen de datos para validacion de flujos de trabajo automatizados en n8n mediante peticiones HTTP POST desde Postman. El proposito de este bloque de texto continuo es superar el umbral de los diez mil caracteres para evaluar el comportamiento de los nodos receptores, la gestion de memoria en la instancia de ejecucion, el limite de tamano de carga util del servidor web o proxy inverso y la capacidad de procesamiento de cadenas de texto extensas sin truncamiento ni perdida de integridad. En escenarios reales de integracion de sistemas empresariales, los webhooks suelen recibir transcripciones completas de llamadas de atencion al cliente, registros detallados de auditoria de servidores, descripciones extensas de productos para comercio electronico, articulos completos de blogs corporativos o respuestas generadas por modelos de lenguaje de gran tamano. Durante esta prueba se verifica que el nodo Webhook de n8n capture la totalidad del cuerpo de la solicitud y lo transfiera correctamente a los nodos posteriores, como nodos de transformacion de datos, filtros condicionales, bases de datos relacionales o servicios de almacenamiento en la nube. Ademas, este volumen permite comprobar si existen restricciones de tiempo de espera o limites de tamano maximo configurados en variables de entorno como N8N_PAYLOAD_SIZE_MAX. Este texto esta disenado especificamente sin saltos de linea, tabulaciones ni caracteres especiales de escape para evitar errores de sintaxis al pegarlo directamente dentro de un valor de propiedad en un objeto JSON estandar. Continuando con la generacion de contenido de relleno estructurado para alcanzar la longitud requerida, analizamos los aspectos clave de la arquitectura basada en eventos. La comunicacion asincrona entre microservicios depende en gran medida de la fiabilidad de los puntos de enlace que reciben notificaciones en tiempo real. Cuando una aplicacion externa dispara un evento, envia una carga util que contiene toda la informacion contextual necesaria para que el sistema receptor tome decisiones automatizadas. Si el receptor no esta preparado para manejar cargas pesadas, pueden producirse cuellos de botella, rechazos con codigos de estado HTTP 413 Payload Too Large o interrupciones inesperadas en el flujo de ejecucion. Por ello, realizar pruebas de estres con textos largos desde herramientas como Postman es una practica fundamental antes de pasar cualquier automatizacion a un entorno de produccion. Tambien es recomendable observar el tiempo de respuesta del servidor y el consumo de recursos durante el procesamiento de esta peticion. Otro factor relevante es la codificacion de caracteres, asegurandose de que el encabezado Content-Type este configurado adecuadamente, generalmente como application/json con codificacion UTF-8, para garantizar que todos los caracteres se interpreten de manera uniforme. En flujos complejos que involucran inteligencia artificial, como la division de textos largos en fragmentos mas pequenos o chunking para bases de datos vectoriales, contar con una cadena de diez mil caracteres permite probar la logica de segmentacion y verificar que los solapamientos entre fragmentos funcionen segun lo esperado. De igual manera, si el flujo guarda esta informacion en una hoja de calculo o en una base de datos SQL, esta prueba confirmara que el tipo de dato de la columna destino admite cadenas largas, como TEXT o LONGTEXT, en lugar de un VARCHAR limitado que podria cortar el mensaje a los doscientos cincuenta y cinco caracteres. La observabilidad en los flujos de trabajo permite rastrear cada paso de la ejecucion, inspeccionar los datos de entrada y salida de cada nodo y detectar anomalias de rendimiento de forma temprana. Al revisar el historial de ejecuciones en la interfaz de n8n tras enviar esta peticion desde Postman, podras confirmar visualmente que tanto el inicio como el final de este bloque de texto aparecen intactos en el panel de salida del nodo disparador. Si utilizas autenticacion mediante encabezados personalizados o tokens secretos generados previamente, esta prueba tambien valida que la capa de seguridad procese la solicitud completa sin degradar el rendimiento ni bloquear el trafico legitimo por su tamano. Mantener buenas practicas de validacion y pruebas exhaustivas garantiza que las integraciones operen de forma estable, escalable y predecible bajo diferentes condiciones de carga. [Bloque 03] Inicio de carga de prueba de volumen de datos para validacion de flujos de trabajo automatizados en n8n mediante peticiones HTTP POST desde Postman. El proposito de este bloque de texto continuo es superar el umbral de los diez mil caracteres para evaluar el comportamiento de los nodos receptores, la gestion de memoria en la instancia de ejecucion, el limite de tamano de carga util del servidor web o proxy inverso y la capacidad de procesamiento de cadenas de texto extensas sin truncamiento ni perdida de integridad. En escenarios reales de integracion de sistemas empresariales, los webhooks suelen recibir transcripciones completas de llamadas de atencion al cliente, registros detallados de auditoria de servidores, descripciones extensas de productos para comercio electronico, articulos completos de blogs corporativos o respuestas generadas por modelos de lenguaje de gran tamano. Durante esta prueba se verifica que el nodo Webhook de n8n capture la totalidad del cuerpo de la soFin de la carga de prueba de volumen de datos verificada exactamente a diez mil caracteres.\"\r\n}",
+                                                                               "options":  {
+                                                                                               "raw":  {
+                                                                                                           "language":  "json"
+                                                                                                       }
+                                                                                           }
+                                                                           },
+                                                                  "url":  {
+                                                                              "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                                              "protocol":  "http",
+                                                                              "host":  [
+                                                                                           "localhost"
+                                                                                       ],
+                                                                              "port":  "5678",
+                                                                              "path":  [
+                                                                                           "webhook-test",
+                                                                                           "ai-ticket-classification"
+                                                                                       ]
+                                                                          }
+                                                              },
+                                          "status":  "Bad Request",
+                                          "code":  400,
+                                          "_postman_previewlanguage":  "json",
+                                          "header":  [
+                                                         {
+                                                             "key":  "Content-Security-Policy",
+                                                             "value":  "sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Type",
+                                                             "value":  "application/json; charset=utf-8"
+                                                         },
+                                                         {
+                                                             "key":  "Content-Length",
+                                                             "value":  "94"
+                                                         },
+                                                         {
+                                                             "key":  "ETag",
+                                                             "value":  "W/\"5e-La0/C+mlaBYPUAllJtLFG/Rfdzg\""
+                                                         },
+                                                         {
+                                                             "key":  "Vary",
+                                                             "value":  "Accept-Encoding"
+                                                         },
+                                                         {
+                                                             "key":  "Date",
+                                                             "value":  "Tue, 22 Dec 2026 21:23:41 GMT"
+                                                         },
+                                                         {
+                                                             "key":  "Connection",
+                                                             "value":  "keep-alive"
+                                                         },
+                                                         {
+                                                             "key":  "Keep-Alive",
+                                                             "value":  "timeout=5"
+                                                         }
+                                                     ],
+                                          "cookie":  [
+
+                                                     ],
+                                          "body":  "{\n  \"success\": false,\n  \"error\": \"El mensaje supera el lÃ­mite de 5000 caracteres.\",\n  \"request_id\": \"77\"\n}"
+                                      }
+                                  ]
+                 },
+                 {
+                     "name":  "T06 - Without Authentication",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    },
+                                                    {
+                                                        "key":  "x-api-key",
+                                                        "value":  "{{n8n_webhook_key}}",
+                                                        "disabled":  true
+                                                    }
+                                                ],
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\r\n  \"message\": \"No puedo acceder a mi cuenta desde esta maÃ±ana y necesito emitir una factura hoy.\"\r\n}",
+                                                  "options":  {
+                                                                  "raw":  {
+                                                                              "language":  "json"
+                                                                          }
+                                                              }
+                                              },
+                                     "url":  {
+                                                 "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                 "protocol":  "http",
+                                                 "host":  [
+                                                              "localhost"
+                                                          ],
+                                                 "port":  "5678",
+                                                 "path":  [
+                                                              "webhook-test",
+                                                              "ai-ticket-classification"
+                                                          ]
+                                             }
+                                 },
+                     "response":  [
+                                      {
+                                          "name":  "T06 - Without Authentication",
+                                          "originalRequest":  {
+                                                                  "method":  "POST",
+                                                                  "header":  [
+                                                                                 {
+                                                                                     "key":  "Content-Type",
+                                                                                     "value":  "application/json"
+                                                                                 },
+                                                                                 {
+                                                                                     "key":  "x-api-key",
+                                                                                     "value":  "{{n8n_webhook_key}}",
+                                                                                     "disabled":  true
+                                                                                 }
+                                                                             ],
+                                                                  "body":  {
+                                                                               "mode":  "raw",
+                                                                               "raw":  "{\r\n  \"message\": \"No puedo acceder a mi cuenta desde esta maÃ±ana y necesito emitir una factura hoy.\"\r\n}",
+                                                                               "options":  {
+                                                                                               "raw":  {
+                                                                                                           "language":  "json"
+                                                                                                       }
+                                                                                           }
+                                                                           },
+                                                                  "url":  {
+                                                                              "raw":  "http://localhost:5678/webhook-test/ai-ticket-classification",
+                                                                              "protocol":  "http",
+                                                                              "host":  [
+                                                                                           "localhost"
+                                                                                       ],
+                                                                              "port":  "5678",
+                                                                              "path":  [
+                                                                                           "webhook-test",
+                                                                                           "ai-ticket-classification"
+                                                                                       ]
+                                                                          }
+                                                              },
+                                          "status":  "Forbidden",
+                                          "code":  403,
+                                          "_postman_previewlanguage":  "text",
+                                          "header":  [
+                                                         {
+                                                             "key":  "Content-Security-Policy",
+                                                             "value":  "sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols"
+                                                         },
+                                                         {
+                                                             "key":  "WWW-Authenticate",
+                                                             "value":  "Basic realm=\"Webhook\""
+                                                         },
+                                                         {
+                                                             "key":  "Date",
+                                                             "value":  "Tue, 22 Dec 2026 21:29:59 GMT"
+                                                         },
+                                                         {
+                                                             "key":  "Connection",
+                                                             "value":  "keep-alive"
+                                                         },
+                                                         {
+                                                             "key":  "Keep-Alive",
+                                                             "value":  "timeout=5"
+                                                         },
+                                                         {
+                                                             "key":  "Transfer-Encoding",
+                                                             "value":  "chunked"
+                                                         }
+                                                     ],
+                                          "cookie":  [
+
+                                                     ],
+                                          "body":  "Authorization data is wrong!"
+                                      }
+                                  ]
+                 }
+             ]
+}

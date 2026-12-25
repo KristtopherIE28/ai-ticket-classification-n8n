@@ -1,0 +1,446 @@
+﻿{
+    "name":  "AI Ticket Classification",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "httpMethod":  "POST",
+                                         "path":  "ai-ticket-classification",
+                                         "authentication":  "headerAuth",
+                                         "responseMode":  "responseNode",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.webhook",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       -64,
+                                       224
+                                   ],
+                      "id":  "8633840c-2a7b-47df-ad2b-1fac14c534df",
+                      "name":  "Webhook"
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "runOnceForEachItem",
+                                         "jsCode":  "\nconst body = $json.body ?? {};\n\nconst rawMessage = body.message;\n\nconst isString = typeof rawMessage === \u0027string\u0027;\nconst message = isString ? rawMessage.trim() : \u0027\u0027;\n\nconst errors = [];\n\nif (!isString) {\n  errors.push(\u0027El campo message es obligatorio y debe ser texto.\u0027);\n} else if (message.length === 0) {\n  errors.push(\u0027El campo message no puede estar vacÃ­o.\u0027);\n} else if (message.length \u003e 5000) {\n  errors.push(\u0027El mensaje supera el lÃ­mite de 5000 caracteres.\u0027);\n}\n\nconst valid = errors.length === 0;\n\nreturn {\n  json: {\n    valid,\n    request_id: String($execution.id),\n    received_at: new Date().toISOString(),\n    message: valid ? message : null,\n    error: valid ? null : errors.join(\u0027 \u0027)\n  }\n};\n"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       160,
+                                       224
+                                   ],
+                      "id":  "3ac584f7-b995-4102-a90b-9e202b2eaa63",
+                      "name":  "Validate Input"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  4
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "169ce553-16eb-4215-9017-e498acc5f899",
+                                                                                   "leftValue":  "={{ $json.valid }}",
+                                                                                   "rightValue":  "",
+                                                                                   "operator":  {
+                                                                                                    "type":  "boolean",
+                                                                                                    "operation":  "true",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.4,
+                      "position":  [
+                                       384,
+                                       224
+                                   ],
+                      "id":  "5489a1a3-6fd5-48f6-9b8d-7d5d9656cfdd",
+                      "name":  "Input Valid?"
+                  },
+                  {
+                      "parameters":  {
+                                         "respondWith":  "json",
+                                         "responseBody":  "={{\n  {\n    success: false,\n    error: $json.error,\n    request_id: $json.request_id\n  }\n}}",
+                                         "options":  {
+                                                         "responseCode":  400
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "typeVersion":  1.5,
+                      "position":  [
+                                       608,
+                                       320
+                                   ],
+                      "id":  "461c9135-1761-4f02-899f-9925e1bbc0ef",
+                      "name":  "Respond - Invalid Input"
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "https://api.groq.com/openai/v1/chat/completions",
+                                         "authentication":  "genericCredentialType",
+                                         "genericAuthType":  "httpBearerAuth",
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "={{\n  {\n    model: \"openai/gpt-oss-20b\",\n    messages: [\n      {\n        role: \"system\",\n        content: `Eres un sistema de clasificaciÃ³n de solicitudes de clientes.\n\nAnaliza el mensaje y clasifÃ­calo usando exclusivamente estas categorÃ­as:\n\n- soporte_tecnico: problemas de acceso, errores, fallos o funcionamiento de productos y servicios.\n- facturacion: facturas, pagos, cobros, comprobantes y asuntos relacionados con facturaciÃ³n.\n- ventas: interÃ©s comercial, precios, cotizaciones, contrataciÃ³n o adquisiciÃ³n.\n- reclamaciones: quejas, inconformidades o expresiones de insatisfacciÃ³n sobre un producto o servicio.\n- consulta_general: preguntas informativas que no correspondan a las categorÃ­as anteriores.\n- sin_clasificar: mensaje insuficiente, incomprensible o que no permita determinar una categorÃ­a.\n\nAsigna una prioridad segÃºn el impacto y la urgencia:\n\n- critica: interrupciÃ³n general del servicio, incidente grave o riesgo de seguridad.\n- alta: bloqueo de una funciÃ³n esencial o necesidad urgente justificada.\n- normal: solicitud o incidencia habitual sin urgencia especial.\n- baja: consulta o solicitud no urgente.\n- no_determinada: informaciÃ³n insuficiente para establecer la prioridad.\n\nNo determines la prioridad Ãºnicamente por el tono emocional del cliente.\nNo inventes informaciÃ³n que no aparezca en el mensaje.\nLa justificaciÃ³n debe ser breve y basarse en el contenido recibido.\nLa confianza debe ser un nÃºmero entre 0 y 1 que represente tu estimaciÃ³n de certeza. No la presentes como una probabilidad calibrada.\nSi el mensaje es insuficiente o ambiguo, utiliza sin_clasificar o no_determinada cuando corresponda.`\n      },\n      {\n        role: \"user\",\n        content: $json.message\n      }\n    ],\n    response_format: {\n      type: \"json_schema\",\n      json_schema: {\n        name: \"ticket_classification\",\n        strict: true,\n        schema: {\n          type: \"object\",\n          properties: {\n            category: {\n              type: \"string\",\n              enum: [\n                \"soporte_tecnico\",\n                \"facturacion\",\n                \"ventas\",\n                \"reclamaciones\",\n                \"consulta_general\",\n                \"sin_clasificar\"\n              ]\n            },\n            priority: {\n              type: \"string\",\n              enum: [\n                \"critica\",\n                \"alta\",\n                \"normal\",\n                \"baja\",\n                \"no_determinada\"\n              ]\n            },\n            justification: {\n              type: \"string\"\n            },\n            confidence: {\n              type: \"number\"\n            }\n          },\n          required: [\n            \"category\",\n            \"priority\",\n            \"justification\",\n            \"confidence\"\n          ],\n          additionalProperties: false\n        }\n      }\n    },\n    temperature: 0.1,\n    max_completion_tokens: 500\n  }\n}}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.5,
+                      "position":  [
+                                       608,
+                                       128
+                                   ],
+                      "id":  "61272650-3d24-4f47-a803-ea1257855e83",
+                      "name":  "Classify with Groq",
+                      "onError":  "continueErrorOutput"
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "runOnceForEachItem",
+                                         "jsCode":  "const response = $json;\n\nconst originalInput = $(\u0027Validate Input\u0027).item.json;\n\nconst errors = [];\nlet classification = null;\n\n// Recuperar el contenido JSON devuelto por Groq\nconst content = response.choices?.[0]?.message?.content;\n\nif (typeof content !== \u0027string\u0027 || content.trim() === \u0027\u0027) {\n  errors.push(\u0027La respuesta del modelo no contiene un campo content vÃ¡lido.\u0027);\n} else {\n  try {\n    classification = JSON.parse(content);\n  } catch (error) {\n    errors.push(\u0027La respuesta del modelo no contiene un JSON vÃ¡lido.\u0027);\n  }\n}\n\nconst validCategories = [\n  \u0027soporte_tecnico\u0027,\n  \u0027facturacion\u0027,\n  \u0027ventas\u0027,\n  \u0027reclamaciones\u0027,\n  \u0027consulta_general\u0027,\n  \u0027sin_clasificar\u0027\n];\n\nconst validPriorities = [\n  \u0027critica\u0027,\n  \u0027alta\u0027,\n  \u0027normal\u0027,\n  \u0027baja\u0027,\n  \u0027no_determinada\u0027\n];\n\nif (classification !== null) {\n  const expectedKeys = [\n    \u0027category\u0027,\n    \u0027priority\u0027,\n    \u0027justification\u0027,\n    \u0027confidence\u0027\n  ];\n\n  const actualKeys = Object.keys(classification);\n\n  if (\n    actualKeys.length !== expectedKeys.length ||\n    !expectedKeys.every(key =\u003e actualKeys.includes(key))\n  ) {\n    errors.push(\u0027La respuesta no contiene exactamente las cuatro propiedades esperadas.\u0027);\n  }\n\n  if (!validCategories.includes(classification.category)) {\n    errors.push(\u0027La categorÃ­a devuelta no pertenece a la taxonomÃ­a permitida.\u0027);\n  }\n\n  if (!validPriorities.includes(classification.priority)) {\n    errors.push(\u0027La prioridad devuelta no pertenece a los valores permitidos.\u0027);\n  }\n\n  if (\n    typeof classification.justification !== \u0027string\u0027 ||\n    classification.justification.trim() === \u0027\u0027\n  ) {\n    errors.push(\u0027La justificaciÃ³n estÃ¡ vacÃ­a o no es texto.\u0027);\n  }\n\n  if (\n    typeof classification.confidence !== \u0027number\u0027 ||\n    !Number.isFinite(classification.confidence) ||\n    classification.confidence \u003c 0 ||\n    classification.confidence \u003e 1\n  ) {\n    errors.push(\u0027La confianza debe ser un nÃºmero entre 0 y 1.\u0027);\n  }\n}\n\nconst valid = errors.length === 0;\n\nreturn {\n  json: {\n    request_id: originalInput.request_id,\n    received_at: originalInput.received_at,\n    message: originalInput.message,\n\n    category: valid ? classification.category : null,\n    priority: valid ? classification.priority : null,\n    justification: valid ? classification.justification : null,\n    model_confidence: valid ? classification.confidence : null,\n\n    model: \u0027openai/gpt-oss-20b\u0027,\n\n    response_valid: valid,\n    validation_errors: errors\n  }\n};"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       832,
+                                       32
+                                   ],
+                      "id":  "016a3668-7bbc-4765-a642-5029047525bd",
+                      "name":  "Parse and Validate AI Response"
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "runOnceForEachItem",
+                                         "jsCode":  "const data = $json;\n\nconst reviewReasons = [];\n\n// 1. Comprobar la validez estructural de la respuesta\nif (data.response_valid !== true) {\n  reviewReasons.push(\u0027Respuesta del modelo invÃ¡lida.\u0027);\n}\n\n// 2. Comprobar el nivel de confianza\nif (\n  typeof data.model_confidence === \u0027number\u0027 \u0026\u0026\n  data.model_confidence \u003c 0.70\n) {\n  reviewReasons.push(\u0027Confianza del modelo inferior al umbral de 0.70.\u0027);\n}\n\n// 3. Comprobar si la categorÃ­a pudo determinarse\nif (data.category === \u0027sin_clasificar\u0027) {\n  reviewReasons.push(\u0027La solicitud no pudo clasificarse.\u0027);\n}\n\n// 4. Comprobar si la prioridad pudo determinarse\nif (data.priority === \u0027no_determinada\u0027) {\n  reviewReasons.push(\u0027No fue posible determinar la prioridad.\u0027);\n}\n\n// 5. Comprobar si el mensaje contiene suficiente informaciÃ³n\nconst message = typeof data.message === \u0027string\u0027\n  ? data.message.trim()\n  : \u0027\u0027;\n\nif (message.length \u003c 10) {\n  reviewReasons.push(\u0027El mensaje contiene menos de 10 caracteres.\u0027);\n}\n\nconst reviewRequired = reviewReasons.length \u003e 0;\n\nreturn {\n  json: {\n    ...data,\n\n    review_required: reviewRequired,\n\n    review_reason: reviewRequired\n      ? reviewReasons.join(\u0027 \u0027)\n      : \u0027\u0027,\n\n    status: reviewRequired\n      ? \u0027pending_review\u0027\n      : \u0027classified\u0027\n  }\n};"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       1056,
+                                       128
+                                   ],
+                      "id":  "462c185c-0521-4ea8-947e-dc625133dbd3",
+                      "name":  "Determine Human Review"
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "runOnceForEachItem",
+                                         "jsCode":  "const originalInput = $(\u0027Validate Input\u0027).item.json;\n\nreturn {\n  json: {\n    request_id: originalInput.request_id,\n    received_at: originalInput.received_at,\n    message: originalInput.message,\n\n    category: \u0027sin_clasificar\u0027,\n    priority: \u0027no_determinada\u0027,\n\n    justification: \u0027No fue posible obtener una clasificaciÃ³n del modelo debido a un error de comunicaciÃ³n.\u0027,\n\n    model_confidence: null,\n    model: \u0027openai/gpt-oss-20b\u0027,\n\n    response_valid: false,\n\n    validation_errors: [\n      \u0027No se pudo completar la solicitud al proveedor Groq.\u0027\n    ]\n  }\n};"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       832,
+                                       224
+                                   ],
+                      "id":  "10ae1e7b-a165-4f38-88d9-73bc9a06dd7a",
+                      "name":  "Handle Groq Request Error"
+                  },
+                  {
+                      "parameters":  {
+                                         "dataTableId":  {
+                                                             "__rl":  true,
+                                                             "value":  "",
+                                                             "mode":  "list",
+                                                             "cachedResultName":  "ticket_classifications"
+                                                         },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "review_required":  "={{$json.review_required}}",
+                                                                       "request_id":  "={{$json.request_id}}",
+                                                                       "received_at":  "={{$json.received_at}}",
+                                                                       "message":  "={{$json.message}}",
+                                                                       "category":  "={{$json.category}}",
+                                                                       "priority":  "={{$json.priority}}",
+                                                                       "justification":  "={{$json.justification}}",
+                                                                       "model_confidence":  "={{$json.model_confidence}}",
+                                                                       "review_reason":  "={{$json.review_reason}}",
+                                                                       "status":  "={{$json.status}}",
+                                                                       "model":  "={{$json.model}}"
+                                                                   },
+                                                         "matchingColumns":  [
+
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "request_id",
+                                                                            "displayName":  "request_id",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "received_at",
+                                                                            "displayName":  "received_at",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "message",
+                                                                            "displayName":  "message",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "category",
+                                                                            "displayName":  "category",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "priority",
+                                                                            "displayName":  "priority",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "justification",
+                                                                            "displayName":  "justification",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "model_confidence",
+                                                                            "displayName":  "model_confidence",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "number",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "review_required",
+                                                                            "displayName":  "review_required",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "boolean",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "review_reason",
+                                                                            "displayName":  "review_reason",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "status",
+                                                                            "displayName":  "status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "model",
+                                                                            "displayName":  "model",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "readOnly":  false,
+                                                                            "removed":  false
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.dataTable",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       1280,
+                                       128
+                                   ],
+                      "id":  "54e31a6e-5599-4aa8-86d8-1bebda06feba",
+                      "name":  "Insert Classification Row"
+                  },
+                  {
+                      "parameters":  {
+                                         "respondWith":  "json",
+                                         "responseBody":  "={{\n  {\n    success: true,\n    request_id: $(\u0027Determine Human Review\u0027).item.json.request_id,\n    category: $(\u0027Determine Human Review\u0027).item.json.category,\n    priority: $(\u0027Determine Human Review\u0027).item.json.priority,\n    justification: $(\u0027Determine Human Review\u0027).item.json.justification,\n    confidence: $(\u0027Determine Human Review\u0027).item.json.model_confidence,\n    review_required: $(\u0027Determine Human Review\u0027).item.json.review_required,\n    review_reason: $(\u0027Determine Human Review\u0027).item.json.review_reason,\n    status: $(\u0027Determine Human Review\u0027).item.json.status\n  }\n}}",
+                                         "options":  {
+                                                         "responseCode":  200
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.respondToWebhook",
+                      "typeVersion":  1.5,
+                      "position":  [
+                                       1504,
+                                       128
+                                   ],
+                      "id":  "16342267-f86d-41e8-a814-b86c74e4d94b",
+                      "name":  "Respond - Classification Result"
+                  }
+              ],
+    "pinData":  {
+
+                },
+    "connections":  {
+                        "Webhook":  {
+                                        "main":  [
+                                                     [
+                                                         {
+                                                             "node":  "Validate Input",
+                                                             "type":  "main",
+                                                             "index":  0
+                                                         }
+                                                     ]
+                                                 ]
+                                    },
+                        "Validate Input":  {
+                                               "main":  [
+                                                            [
+                                                                {
+                                                                    "node":  "Input Valid?",
+                                                                    "type":  "main",
+                                                                    "index":  0
+                                                                }
+                                                            ]
+                                                        ]
+                                           },
+                        "Input Valid?":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "Classify with Groq",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ],
+                                                          [
+                                                              {
+                                                                  "node":  "Respond - Invalid Input",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         },
+                        "Classify with Groq":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "Parse and Validate AI Response",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ],
+                                                                [
+                                                                    {
+                                                                        "node":  "Handle Groq Request Error",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                               },
+                        "Parse and Validate AI Response":  {
+                                                               "main":  [
+                                                                            [
+                                                                                {
+                                                                                    "node":  "Determine Human Review",
+                                                                                    "type":  "main",
+                                                                                    "index":  0
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                                           },
+                        "Handle Groq Request Error":  {
+                                                          "main":  [
+                                                                       [
+                                                                           {
+                                                                               "node":  "Determine Human Review",
+                                                                               "type":  "main",
+                                                                               "index":  0
+                                                                           }
+                                                                       ]
+                                                                   ]
+                                                      },
+                        "Determine Human Review":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "Insert Classification Row",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   },
+                        "Insert Classification Row":  {
+                                                          "main":  [
+                                                                       [
+                                                                           {
+                                                                               "node":  "Respond - Classification Result",
+                                                                               "type":  "main",
+                                                                               "index":  0
+                                                                           }
+                                                                       ]
+                                                                   ]
+                                                      }
+                    },
+    "active":  false,
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 },
+    "versionId":  "bda88cc9-ce03-4be5-b49d-37116b541f2c",
+    "nodeGroups":  [
+
+                   ],
+    "tags":  [
+
+             ]
+}
